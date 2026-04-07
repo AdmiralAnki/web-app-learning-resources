@@ -1,78 +1,75 @@
 # Spring Boot Best Practices & Production Readiness Guide
 
-## 📑 Table of Contents
+---
 
-**[Quick Navigation](#quick-navigation)**
-- [Core Architecture](#part-1) | [Database Layer](#part-2)
-- [Configuration Management](#part-3) | [Security](#part-4)
-- [API Documentation](#part-5) | [Logging & Monitoring](#part-6)
-- [Testing Strategy](#part-7) | [Build & Deployment](#part-8)
-- [Performance Optimization](#part-9) | [Common Pitfalls](#part-10)
-- [Technology Stack](#part-11) | [Quick Reference](#part-12)
+## 📑 How to Navigate This Document
+
+This guide is organized into 12 major parts. You can:
+
+1. **Use your PDF viewer/Table of Contents** - Most viewers have a built-in TOC panel
+2. **Search for keywords** - Use Ctrl+F (Cmd+F) to search for specific topics
+3. **Follow the flow** - Each part builds on the previous ones
 
 ---
 
-## Quick Navigation {#quick-navigation}
+## 🗂️ Document Structure
 
-### 📋 [Part 1: Core Architecture & Project Structure](#part-1)
-**What:** Foundational project organization and layering principles
-**Why:** Establishes maintainable, testable codebase structure
-**When:** Start of every project
+### **Part 1: Core Architecture & Project Structure**
+Foundational project organization, package structure, dependency injection, and build configuration.
 
-### 🗄️ [Part 2: Database & Persistence Layer](#part-2)
-**What:** Data storage, retrieval, and migration strategies
-**Why:** Persistent data storage with integrity and scalability
-**When:** When your application needs to save and retrieve data
+### **Part 2: Database & Persistence Layer**
+Data storage, JPA entities, repositories, and database migrations with Flyway.
 
-### ⚙️ [Part 3: Configuration Management](#part-3)
-**What:** Multi-environment configuration and secrets management
-**Why:** Different settings for dev/test/production environments
-**When:** Every application with multiple deployment environments
+### **Part 3: Configuration Management**
+Multi-environment configuration, profiles, and secrets management.
 
-### 🔐 [Part 4: Security & Authentication](#part-4)
-**What:** User authentication, authorization, and data protection
-**Why:** Protect endpoints and secure sensitive data
-**When:** When your API has protected resources or user accounts
+### **Part 4: Security & Authentication**
+Spring Security, JWT authentication, authorization, and protecting endpoints.
 
-### 📚 [Part 5: API Documentation](#part-5)
-**What:** Interactive API documentation using OpenAPI/Swagger
-**Why:** Self-documenting API for developers and consumers
-**When:** Every REST API project
+### **Part 5: API Documentation**
+OpenAPI/Swagger documentation for self-documenting APIs.
 
-### 📊 [Part 6: Logging & Monitoring](#part-6)
-**What:** Structured logging and application health monitoring
-**Why:** Debug production issues and track application behavior
-**When:** From day one - critical for production applications
+### **Part 6: Logging & Monitoring**
+Structured logging, Spring Boot Actuator, and application monitoring.
 
-### 🧪 [Part 7: Testing Strategy](#part-7)
-**What:** Unit, integration, and end-to-end testing approaches
-**Why:** Ensure code quality and prevent regressions
-**When:** Continuously throughout development
+### **Part 7: Testing Strategy**
+Unit tests, integration tests with TestContainers, and REST API testing.
 
-### 🚀 [Part 8: Build & Deployment (CI/CD)](#part-8)
-**What:** Containerization and automated deployment pipelines
-**Why:** Consistent deployments and automated testing
-**When:** When deploying to staging or production
+### **Part 8: Build & Deployment (CI/CD)**
+Docker containerization and CI/CD pipelines with GitHub Actions.
 
-### ⚡ [Part 9: Performance Optimization](#part-9)
-**What:** Caching, query optimization, and async processing
-**Why:** Improve response times and reduce database load
-**When:** When performance becomes a concern
+### **Part 9: Performance Optimization**
+Caching strategies, query optimization, and asynchronous processing.
 
-### ❌ [Part 10: Common Pitfalls & Solutions](#part-10)
-**What:** Anti-patterns to avoid and their solutions
-**Why:** Prevent common mistakes and their consequences
-**When:** Review before making architectural decisions
+### **Part 10: Common Pitfalls & Solutions**
+N+1 queries, transactional boundaries, exception handling, and other anti-patterns.
 
-### 🛠️ [Part 11: Recommended Technology Stack](#part-11)
-**What:** Curated list of recommended tools and libraries
-**Why:** Modern, maintained, and production-ready choices
-**When:** When selecting technologies for your project
+### **Part 11: Recommended Technology Stack (2026)**
+Curated list of recommended tools and libraries for Spring Boot development.
 
-### 📝 [Part 12: Quick Reference Commands](#part-12)
-**What:** Commonly used commands for development
-**Why:** Quick lookup for daily operations
-**When:** During development and deployment
+### **Part 12: Quick Reference Commands**
+Common Gradle, Docker, database, and Git commands.
+
+---
+
+## 🎯 Quick Start Guide
+
+**New to Spring Boot?**
+→ Start with Part 1 and read sequentially
+
+**Building a specific feature?**
+→ Jump to the relevant part:
+- User authentication → Part 4
+- Database setup → Part 2
+- API documentation → Part 5
+- Testing → Part 7
+- Deployment → Part 8
+
+**Troubleshooting issues?**
+→ Check Part 10 (Common Pitfalls) first
+
+**Need command reference?**
+→ Go to Part 12 (Quick Reference Commands)
 
 ---
 
@@ -83,16 +80,16 @@ This document provides a comprehensive guide to building production-grade, indus
 ### How to Use This Guide
 
 - **New to Spring Boot?** Start with Part 1 (Architecture) and work through sequentially
-- **Building a specific feature?** Jump to the relevant part using the navigation above
+- **Building a specific feature?** Jump to the relevant part (see structure above)
 - **Troubleshooting?** Check Part 10 (Common Pitfalls) for solutions
 - **Need quick reference?** Use Part 12 (Quick Reference) for common commands
 - **Reviewing architecture?** Use the Technology Stack in Part 11 for guidance
 
 ---
 
-## Part 1: Core Architecture & Project Structure {#part-1}
+# Part 1: Core Architecture & Project Structure
 
-### 🎯 Section Overview
+## 🎯 Section Overview
 
 **What is this section about?**
 This section covers the foundational architecture of a Spring Boot application - how to organize code, structure packages, and set up the build system. It establishes the blueprint for your entire application.
@@ -109,13 +106,13 @@ Think of this as the foundation of a house. Just as a house needs a solid founda
 
 ---
 
-### 1.1 Clean Architecture Pattern
+## 1.1 Clean Architecture Pattern
 
-#### 📖 What is Clean Architecture?
+### 📖 What is Clean Architecture?
 
 Clean Architecture is a design philosophy that separates your application into distinct layers, each with a specific responsibility. Think of it as organizing a company: you have different departments (sales, engineering, HR) that each specialize in their area but work together toward a common goal.
 
-#### 🔧 How it fits in your project
+### 🔧 How it fits in your project
 
 In a Spring Boot application, Clean Architecture means:
 - **Controllers** handle HTTP requests/responses (receptionists)
@@ -125,7 +122,7 @@ In a Spring Boot application, Clean Architecture means:
 
 Each layer only talks to the layer below it, creating clear boundaries and dependencies.
 
-#### ✅ Why it's necessary
+### ✅ Why it's necessary
 
 **Without Clean Architecture:**
 ```java
@@ -176,13 +173,13 @@ Optional<User> findById(Long id);
 
 ---
 
-### Standard Package Structure
+## Standard Package Structure
 
-#### 📖 What is a Package Structure?
+### 📖 What is a Package Structure?
 
 A package structure is how you organize your Java files into directories. Just as you organize files in folders on your computer (Documents, Pictures, Downloads), you organize Java classes into packages based on their purpose.
 
-#### 🔧 How it fits in your project
+### 🔧 How it fits in your project
 
 **Standard Structure:**
 ```
@@ -219,7 +216,7 @@ src/main/java/com/yourcompany/yourapp/
                     # Why: Avoid code duplication
 ```
 
-#### ✅ Why it's necessary
+### ✅ Why it's necessary
 
 **Real-world example:** Imagine you're building an e-commerce app. Without proper structure:
 - Where do you look for the code that processes payments?
@@ -240,13 +237,13 @@ With proper structure:
 
 ---
 
-### 1.2 Modern Java & Spring Boot Versions
+## 1.2 Modern Java & Spring Boot Versions
 
-#### 📖 What is this about?
+### 📖 What is this about?
 
 This section covers the build tools and framework versions you should use. Think of this as choosing the right tools for construction - you want modern, reliable tools that are well-supported.
 
-#### 🔧 How it fits in your project
+### 🔧 How it fits in your project
 
 Your build configuration (Gradle or Maven) is like a project manager that:
 - Downloads all the libraries you need
@@ -254,7 +251,7 @@ Your build configuration (Gradle or Maven) is like a project manager that:
 - Runs your tests
 - Packages your application for deployment
 
-#### ✅ Why it's necessary
+### ✅ Why it's necessary
 
 **Why use modern versions?**
 
@@ -271,13 +268,13 @@ Your build configuration (Gradle or Maven) is like a project manager that:
 
 ---
 
-### 1.3 Dependency Injection
+## 1.3 Dependency Injection
 
-#### 📖 What is Dependency Injection?
+### 📖 What is Dependency Injection?
 
 Dependency Injection (DI) is a design pattern where objects receive their dependencies from outside rather than creating them internally. Think of it like this: instead of buying ingredients yourself (creating dependencies), you have them delivered (injected).
 
-#### 🔧 How it fits in your project
+### 🔧 How it fits in your project
 
 In Spring Boot, you use DI through constructor injection:
 
@@ -293,7 +290,7 @@ public class UserService {
 }
 ```
 
-#### ✅ Why it's necessary
+### ✅ Why it's necessary
 
 **Benefits:**
 1. **Testability:** Easily inject mock dependencies for testing
@@ -321,9 +318,9 @@ void shouldCreateUser() {
 
 ---
 
-## Part 2: Database & Persistence Layer {#part-2}
+# Part 2: Database & Persistence Layer
 
-### 🎯 Section Overview
+## 🎯 Section Overview
 
 **What is this section about?**
 This section covers how to store, retrieve, and manage data in your application using databases, ORM (Object-Relational Mapping), and database migrations.
@@ -340,13 +337,13 @@ If your application needs to remember anything between restarts (user accounts, 
 
 ---
 
-### 2.1 Entity Definition with JPA
+## 2.1 Entity Definition with JPA
 
-#### 📖 What is JPA?
+### 📖 What is JPA?
 
 JPA (Java Persistence API) is a framework that maps Java objects to database tables. Instead of writing SQL queries manually, you work with Java objects, and JPA translates them to SQL behind the scenes.
 
-#### 🔧 How it fits in your project
+### 🔧 How it fits in your project
 
 **Without JPA:**
 ```java
@@ -364,7 +361,7 @@ stmt.executeUpdate();
 userRepository.save(user);
 ```
 
-#### ✅ Why it's necessary
+### ✅ Why it's necessary
 
 **Benefits:**
 1. **Productivity:** Write less code, accomplish more
@@ -395,13 +392,13 @@ public class User {
 
 ---
 
-### 2.2 Repository Pattern with Spring Data JPA
+## 2.2 Repository Pattern with Spring Data JPA
 
-#### 📖 What is the Repository Pattern?
+### 📖 What is the Repository Pattern?
 
 The Repository Pattern is an abstraction over data storage. It provides a collection-like interface for accessing domain objects without exposing database details.
 
-#### 🔧 How it fits in your project
+### 🔧 How it fits in your project
 
 Spring Data JPA provides repository interfaces that you extend:
 
@@ -415,7 +412,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
 }
 ```
 
-#### ✅ Why it's necessary
+### ✅ Why it's necessary
 
 **Benefits:**
 1. **No Boilerplate:** Spring writes the implementation for you
@@ -436,13 +433,13 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
 ---
 
-### 2.3 Database Migration with Flyway
+## 2.3 Database Migration with Flyway
 
-#### 📖 What is Database Migration?
+### 📖 What is Database Migration?
 
 Database migration is version control for your database schema. Just as Git tracks changes to your code, Flyway tracks changes to your database structure.
 
-#### 🔧 How it fits in your project
+### 🔧 How it fits in your project
 
 **Migration Files:**
 ```sql
@@ -460,7 +457,7 @@ ALTER TABLE users ADD COLUMN age INTEGER;
 CREATE INDEX idx_users_email ON users(email);
 ```
 
-#### ✅ Why it's necessary
+### ✅ Why it's necessary
 
 **Why not just let Hibernate auto-generate schema?**
 
@@ -488,9 +485,9 @@ Production: Flyway applies the same migration safely
 
 ---
 
-## Part 3: Configuration Management {#part-3}
+# Part 3: Configuration Management
 
-### 🎯 Section Overview
+## 🎯 Section Overview
 
 **What is this section about?**
 This section covers how to manage different settings for different environments (development, testing, production) and how to handle sensitive information like passwords and API keys.
@@ -509,13 +506,13 @@ Your application needs different settings depending on where it's running:
 
 ---
 
-### 3.1 Profile-Based Configuration
+## 3.1 Profile-Based Configuration
 
-#### 📖 What are Spring Profiles?
+### 📖 What are Spring Profiles?
 
 Spring Profiles allow you to define different configurations for different environments. Think of it like having different settings files for different situations.
 
-#### 🔧 How it fits in your project
+### 🔧 How it fits in your project
 
 **File Structure:**
 ```
@@ -540,7 +537,7 @@ spring.datasource.url=${DB_URL}
 logging.level.com.myapp=WARN
 ```
 
-#### ✅ Why it's necessary
+### ✅ Why it's necessary
 
 **Benefits:**
 1. **Environment-Specific:** Different settings for different environments
@@ -559,13 +556,13 @@ java -jar app.jar --spring.profiles.active=prod
 
 ---
 
-### 3.2 Environment Variables for Secrets
+## 3.2 Environment Variables for Secrets
 
-#### 📖 What are Environment Variables?
+### 📖 What are Environment Variables?
 
 Environment variables are values stored outside your application that your application reads at runtime. They're like configuration values that exist in the operating system, not in your code.
 
-#### 🔧 How it fits in your project
+### 🔧 How it fits in your project
 
 **Never do this:**
 ```java
@@ -584,7 +581,7 @@ private String dbPassword;
 private String apiKey;
 ```
 
-#### ✅ Why it's necessary
+### ✅ Why it's necessary
 
 **Why Environment Variables?**
 
@@ -606,9 +603,9 @@ export JWT_SECRET=production_secret_key_456!
 
 ---
 
-## Part 4: Security & Authentication {#part-4}
+# Part 4: Security & Authentication
 
-### 🎯 Section Overview
+## 🎯 Section Overview
 
 **What is this section about?**
 This section covers how to protect your application by implementing authentication (verifying who users are) and authorization (controlling what users can do).
@@ -625,13 +622,13 @@ If your application has user accounts, protected resources, or sensitive data, y
 
 ---
 
-### 4.1 Spring Security Configuration
+## 4.1 Spring Security Configuration
 
-#### 📖 What is Spring Security?
+### 📖 What is Spring Security?
 
 Spring Security is a powerful and customizable authentication and access-control framework. It's the industry standard for securing Spring applications.
 
-#### 🔧 How it fits in your project
+### 🔧 How it fits in your project
 
 **What Spring Security provides:**
 1. **Authentication:** Verify user credentials (username/password)
@@ -658,7 +655,7 @@ public class SecurityConfig {
 }
 ```
 
-#### ✅ Why it's necessary
+### ✅ Why it's necessary
 
 **Without Spring Security:**
 - Anyone can access any endpoint
@@ -674,13 +671,13 @@ public class SecurityConfig {
 
 ---
 
-### 4.2 JWT (JSON Web Tokens)
+## 4.2 JWT (JSON Web Tokens)
 
-#### 📖 What is JWT?
+### 📖 What is JWT?
 
 JWT is a standard way to securely transmit information between parties as a JSON object. It's like a secure ID card that users present to prove who they are.
 
-#### 🔧 How it fits in your project
+### 🔧 How it fits in your project
 
 **Authentication Flow:**
 ```
@@ -710,7 +707,7 @@ JWT is a standard way to securely transmit information between parties as a JSON
 }
 ```
 
-#### ✅ Why it's necessary
+### ✅ Why it's necessary
 
 **Benefits of JWT:**
 1. **Stateless:** Server doesn't need to store sessions
@@ -737,9 +734,9 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 
 ---
 
-## Part 5: API Documentation {#part-5}
+# Part 5: API Documentation
 
-### 🎯 Section Overview
+## 🎯 Section Overview
 
 **What is this section about?**
 This section covers how to automatically generate interactive API documentation using OpenAPI (formerly Swagger) specification.
@@ -756,13 +753,13 @@ Your API has many endpoints, each with specific request/response formats. API do
 
 ---
 
-### 5.1 OpenAPI/Swagger Documentation
+## 5.1 OpenAPI/Swagger Documentation
 
-#### 📖 What is OpenAPI/Swagger?
+### 📖 What is OpenAPI/Swagger?
 
 OpenAPI is a standard for describing REST APIs. Swagger is a set of tools that implement this standard. Together, they automatically generate interactive documentation from your code.
 
-#### 🔧 How it fits in your project
+### 🔧 How it fits in your project
 
 **Automatic Documentation:**
 ```java
@@ -787,7 +784,7 @@ public class UserController {
 
 **Result:** Interactive documentation at `http://localhost:8080/swagger-ui.html`
 
-#### ✅ Why it's necessary
+### ✅ Why it's necessary
 
 **Without Documentation:**
 - Frontend developers must ask backend developers for API details
@@ -810,9 +807,9 @@ Frontend Developer: "Got it! I can see it returns {id, username, email, age}"
 
 ---
 
-## Part 6: Logging & Monitoring {#part-6}
+# Part 6: Logging & Monitoring
 
-### 🎯 Section Overview
+## 🎯 Section Overview
 
 **What is this section about?**
 This section covers how to implement structured logging and application monitoring to understand what your application is doing and detect issues in production.
@@ -829,13 +826,13 @@ When your application is running in production, you can't use debuggers. Logs an
 
 ---
 
-### 6.1 Structured Logging
+## 6.1 Structured Logging
 
-#### 📖 What is Structured Logging?
+### 📖 What is Structured Logging?
 
 Structured logging means writing log messages in a consistent, machine-readable format. Instead of free-form text, logs contain structured data that can be searched and analyzed.
 
-#### 🔧 How it fits in your project
+### 🔧 How it fits in your project
 
 **Unstructured Logging (Bad):**
 ```java
@@ -849,7 +846,7 @@ log.info("User created: userId={}, email={}", user.getId(), user.getEmail());
 // Easy to parse, easy to search, includes context
 ```
 
-#### ✅ Why it's necessary
+### ✅ Why it's necessary
 
 **Benefits:**
 1. **Debugging:** Quickly find relevant logs when errors occur
@@ -869,13 +866,13 @@ ERROR: Failed to process payment: userId=123, orderId=456, amount=99.99, error=C
 
 ---
 
-### 6.2 Spring Boot Actuator
+## 6.2 Spring Boot Actuator
 
-#### 📖 What is Actuator?
+### 📖 What is Actuator?
 
 Spring Boot Actuator provides production-ready features like health checks, metrics, and monitoring. It's like a dashboard for your application.
 
-#### 🔧 How it fits in your project
+### 🔧 How it fits in your project
 
 **Health Check Endpoint:**
 ```bash
@@ -898,7 +895,7 @@ GET /actuator/metrics/jvm.memory.used
 }
 ```
 
-#### ✅ Why it's necessary
+### ✅ Why it's necessary
 
 **Use Cases:**
 1. **Load Balancers:** Health checks to route traffic away from unhealthy instances
@@ -919,9 +916,9 @@ Load Balancer: "Unhealthy, stop sending traffic, restart instance"
 
 ---
 
-## Part 7: Testing Strategy {#part-7}
+# Part 7: Testing Strategy
 
-### 🎯 Section Overview
+## 🎯 Section Overview
 
 **What is this section about?**
 This section covers how to write comprehensive tests for your Spring Boot application, including unit tests, integration tests, and end-to-end tests.
@@ -938,13 +935,13 @@ Tests are your safety net. They ensure your code works correctly and prevent reg
 
 ---
 
-### 7.1 Unit Testing
+## 7.1 Unit Testing
 
-#### 📖 What is Unit Testing?
+### 📖 What is Unit Testing?
 
 Unit testing tests individual components (classes) in isolation, mocking their dependencies. Think of it as testing each part of a machine separately to ensure it works correctly.
 
-#### 🔧 How it fits in your project
+### 🔧 How it fits in your project
 
 **Example Unit Test:**
 ```java
@@ -975,7 +972,7 @@ class UserServiceTest {
 }
 ```
 
-#### ✅ Why it's necessary
+### ✅ Why it's necessary
 
 **Benefits:**
 1. **Fast:** Run thousands of tests in seconds
@@ -986,13 +983,13 @@ class UserServiceTest {
 
 ---
 
-### 7.2 Integration Testing with TestContainers
+## 7.2 Integration Testing with TestContainers
 
-#### 📖 What is Integration Testing?
+### 📖 What is Integration Testing?
 
 Integration testing tests how components work together, including database, external services, etc. TestContainers provides real, temporary databases for testing.
 
-#### 🔧 How it fits in your project
+### 🔧 How it fits in your project
 
 **Example Integration Test:**
 ```java
@@ -1017,7 +1014,7 @@ class UserIntegrationTest {
 }
 ```
 
-#### ✅ Why it's necessary
+### ✅ Why it's necessary
 
 **Why Integration Tests?**
 - **Real Database:** Test actual SQL queries and mappings
@@ -1027,13 +1024,13 @@ class UserIntegrationTest {
 
 ---
 
-### 7.3 REST API Testing with RestAssured
+## 7.3 REST API Testing with RestAssured
 
-#### 📖 What is RestAssured?
+### 📖 What is RestAssured?
 
 RestAssured is a DSL for testing REST services, making it easy to test HTTP endpoints.
 
-#### 🔧 How it fits in your project
+### 🔧 How it fits in your project
 
 **Example API Test:**
 ```java
@@ -1059,7 +1056,7 @@ class UserApiTest {
 }
 ```
 
-#### ✅ Why it's necessary
+### ✅ Why it's necessary
 
 **Benefits:**
 1. **HTTP Layer:** Test actual HTTP requests/responses
@@ -1069,9 +1066,9 @@ class UserApiTest {
 
 ---
 
-## Part 8: Build & Deployment (CI/CD) {#part-8}
+# Part 8: Build & Deployment (CI/CD)
 
-### 🎯 Section Overview
+## 🎯 Section Overview
 
 **What is this section about?**
 This section covers how to automate the build, test, and deployment process using Docker and CI/CD pipelines.
@@ -1088,13 +1085,13 @@ As your project grows, manually building and deploying becomes error-prone. CI/C
 
 ---
 
-### 8.1 Docker Containerization
+## 8.1 Docker Containerization
 
-#### 📖 What is Docker?
+### 📖 What is Docker?
 
 Docker is a platform for packaging applications in containers. A container is like a lightweight virtual machine that includes everything needed to run your application.
 
-#### 🔧 How it fits in your project
+### 🔧 How it fits in your project
 
 **Dockerfile:**
 ```dockerfile
@@ -1110,7 +1107,7 @@ ENTRYPOINT ["java", "-jar", "/app/app.jar"]
 - **Portable:** Deploy anywhere Docker runs
 - **Scalable:** Easy to scale horizontally
 
-#### ✅ Why it's necessary
+### ✅ Why it's necessary
 
 **Without Docker:**
 - "It works on my machine" but not in production
@@ -1126,13 +1123,13 @@ ENTRYPOINT ["java", "-jar", "/app/app.jar"]
 
 ---
 
-### 8.2 CI/CD Pipeline with GitHub Actions
+## 8.2 CI/CD Pipeline with GitHub Actions
 
-#### 📖 What is CI/CD?
+### 📖 What is CI/CD?
 
 CI (Continuous Integration) automatically builds and tests code on every change. CD (Continuous Deployment) automatically deploys code after tests pass.
 
-#### 🔧 How it fits in your project
+### 🔧 How it fits in your project
 
 **Pipeline Flow:**
 ```
@@ -1149,7 +1146,7 @@ Push to registry
 Deploy to production (if tests pass)
 ```
 
-#### ✅ Why it's necessary
+### ✅ Why it's necessary
 
 **Benefits:**
 1. **Automated Testing:** Catch issues immediately
@@ -1160,9 +1157,9 @@ Deploy to production (if tests pass)
 
 ---
 
-## Part 9: Performance Optimization {#part-9}
+# Part 9: Performance Optimization
 
-### 🎯 Section Overview
+## 🎯 Section Overview
 
 **What is this section about?**
 This section covers techniques to improve your application's performance, including caching, query optimization, and asynchronous processing.
@@ -1179,13 +1176,13 @@ As your application grows, performance becomes critical. This section shows you 
 
 ---
 
-### 9.1 Caching Strategy
+## 9.1 Caching Strategy
 
-#### 📖 What is Caching?
+### 📖 What is Caching?
 
 Caching stores frequently accessed data in memory for fast retrieval. Think of it like keeping commonly used items on your desk instead of walking to the file cabinet every time.
 
-#### 🔧 How it fits in your project
+### 🔧 How it fits in your project
 
 **Example:**
 ```java
@@ -1197,7 +1194,7 @@ public User getUserById(Long id) {
 }
 ```
 
-#### ✅ Why it's necessary
+### ✅ Why it's necessary
 
 **Benefits:**
 1. **Speed:** Memory is 1000x faster than database
@@ -1213,13 +1210,13 @@ With cache: 10,000 requests = 100 database queries (99% reduction)
 
 ---
 
-### 9.2 Database Query Optimization
+## 9.2 Database Query Optimization
 
-#### 📖 What is Query Optimization?
+### 📖 What is Query Optimization?
 
 Query optimization improves database query performance through proper indexing, query structure, and data access patterns.
 
-#### 🔧 How it fits in your project
+### 🔧 How it fits in your project
 
 **N+1 Query Problem:**
 ```java
@@ -1236,7 +1233,7 @@ List<User> findAllWithRoles();
 // 1 query total
 ```
 
-#### ✅ Why it's necessary
+### ✅ Why it's necessary
 
 **Impact:**
 - **Performance:** Queries can be 100x+ faster
@@ -1246,13 +1243,13 @@ List<User> findAllWithRoles();
 
 ---
 
-### 9.3 Asynchronous Processing
+## 9.3 Asynchronous Processing
 
-#### 📖 What is Async Processing?
+### 📖 What is Async Processing?
 
 Asynchronous processing allows long-running tasks to run in the background without blocking the main thread. Think of it like placing an order at a restaurant: you don't stand at the counter waiting for your food.
 
-#### 🔧 How it fits in your project
+### 🔧 How it fits in your project
 
 **Example:**
 ```java
@@ -1271,7 +1268,7 @@ public ResponseEntity<?> createUser(@RequestBody UserRequest request) {
 }
 ```
 
-#### ✅ Why it's necessary
+### ✅ Why it's necessary
 
 **Benefits:**
 1. **Responsiveness:** API returns immediately
@@ -1281,9 +1278,9 @@ public ResponseEntity<?> createUser(@RequestBody UserRequest request) {
 
 ---
 
-## Part 10: Common Pitfalls & Solutions {#part-10}
+# Part 10: Common Pitfalls & Solutions
 
-### 🎯 Section Overview
+## 🎯 Section Overview
 
 **What is this section about?**
 This section covers common mistakes developers make and their solutions. Think of it as a "gotchas" guide - problems that aren't obvious until you encounter them.
@@ -1300,13 +1297,13 @@ Use this section as a checklist during code reviews and architectural decisions.
 
 ---
 
-### 10.1 N+1 Query Problem
+## 10.1 N+1 Query Problem
 
-#### 📖 What is the N+1 Problem?
+### 📖 What is the N+1 Problem?
 
 The N+1 query problem occurs when you fetch N parent objects and then make N additional queries to fetch related data, instead of fetching everything in one query.
 
-#### ❌ The Problem
+### ❌ The Problem
 
 ```java
 // This causes N+1 queries
@@ -1317,7 +1314,7 @@ for (User user : users) {
 // Total: 1 + N queries
 ```
 
-#### ✅ The Solution
+### ✅ The Solution
 
 ```java
 // Use JOIN FETCH to load everything in one query
@@ -1330,7 +1327,7 @@ List<User> findAll();
 // Total: 1 query
 ```
 
-#### 💡 Impact
+### 💡 Impact
 
 - **Performance:** Can be 100x slower
 - **Database Load:** Overwhelms database with queries
@@ -1338,13 +1335,13 @@ List<User> findAll();
 
 ---
 
-### 10.2 Transactional Boundaries
+## 10.2 Transactional Boundaries
 
-#### 📖 What are Transactional Boundaries?
+### 📖 What are Transactional Boundaries?
 
 A transaction is a sequence of operations that must all succeed or all fail. Transactional boundaries define where transactions begin and end.
 
-#### ❌ The Problem
+### ❌ The Problem
 
 ```java
 // No transaction = potential inconsistency
@@ -1360,7 +1357,7 @@ public void transferMoney(Long fromId, Long toId, BigDecimal amount) {
 }
 ```
 
-#### ✅ The Solution
+### ✅ The Solution
 
 ```java
 // All or nothing
@@ -1378,7 +1375,7 @@ public void transferMoney(Long fromId, Long toId, BigDecimal amount) {
 }
 ```
 
-#### 💡 Impact
+### 💡 Impact
 
 - **Data Integrity:** Prevents inconsistent state
 - **Correctness:** Ensures operations complete atomically
@@ -1386,13 +1383,13 @@ public void transferMoney(Long fromId, Long toId, BigDecimal amount) {
 
 ---
 
-### 10.3 Exception Swallowing
+## 10.3 Exception Swallowing
 
-#### 📖 What is Exception Swallowing?
+### 📖 What is Exception Swallowing?
 
 Exception swallowing is catching exceptions but not handling them properly, hiding errors and making debugging nearly impossible.
 
-#### ❌ The Problem
+### ❌ The Problem
 
 ```java
 try {
@@ -1402,7 +1399,7 @@ try {
 }
 ```
 
-#### ✅ The Solution
+### ✅ The Solution
 
 ```java
 try {
@@ -1413,7 +1410,7 @@ try {
 }
 ```
 
-#### 💡 Impact
+### 💡 Impact
 
 - **Debugging:** Swallowed exceptions are impossible to debug
 - **Silent Failures:** Code appears to work but doesn't
@@ -1422,9 +1419,9 @@ try {
 
 ---
 
-## Part 11: Recommended Technology Stack (2026) {#part-11}
+# Part 11: Recommended Technology Stack (2026)
 
-### 🎯 Section Overview
+## 🎯 Section Overview
 
 **What is this section about?**
 This section provides a curated list of recommended tools and libraries for building Spring Boot applications in 2026.
@@ -1440,7 +1437,7 @@ Use this as a reference when choosing technologies for your project. These recom
 
 ---
 
-### Core Stack
+## Core Stack
 
 | Component | Recommendation | Why? |
 |-----------|---------------|------|
@@ -1454,7 +1451,7 @@ Use this as a reference when choosing technologies for your project. These recom
 
 ---
 
-### Security Stack
+## Security Stack
 
 | Component | Recommendation | Why? |
 |-----------|---------------|------|
@@ -1464,7 +1461,7 @@ Use this as a reference when choosing technologies for your project. These recom
 
 ---
 
-### API & Documentation
+## API & Documentation
 
 | Component | Recommendation | Why? |
 |-----------|---------------|------|
@@ -1473,7 +1470,7 @@ Use this as a reference when choosing technologies for your project. These recom
 
 ---
 
-### Logging & Monitoring
+## Logging & Monitoring
 
 | Component | Recommendation | Why? |
 |-----------|---------------|------|
@@ -1483,7 +1480,7 @@ Use this as a reference when choosing technologies for your project. These recom
 
 ---
 
-### Build & Deployment
+## Build & Deployment
 
 | Component | Recommendation | Why? |
 |-----------|---------------|------|
@@ -1493,9 +1490,9 @@ Use this as a reference when choosing technologies for your project. These recom
 
 ---
 
-## Part 12: Quick Reference Commands {#part-12}
+# Part 12: Quick Reference Commands
 
-### 🎯 Section Overview
+## 🎯 Section Overview
 
 **What is this section about?**
 This section provides commonly used commands for Spring Boot development, testing, and deployment.
@@ -1510,7 +1507,7 @@ Keep this section bookmarked for quick reference during daily development.
 
 ---
 
-### Gradle Commands
+## Gradle Commands
 
 ```bash
 # Build project
@@ -1540,7 +1537,7 @@ Keep this section bookmarked for quick reference during daily development.
 
 ---
 
-### Docker Commands
+## Docker Commands
 
 ```bash
 # Build image
@@ -1570,7 +1567,7 @@ docker-compose down -v
 
 ---
 
-### Database Commands
+## Database Commands
 
 ```bash
 # Connect to PostgreSQL
@@ -1597,7 +1594,7 @@ psql -U user mydb < backup.sql
 
 ---
 
-### Git Commands
+## Git Commands
 
 ```bash
 # Create feature branch
@@ -1623,11 +1620,11 @@ git branch -d feature/your-feature-name
 
 ---
 
-## Conclusion
+# Conclusion
 
 This guide provides a comprehensive foundation for building production-grade Spring Boot applications. Here are the key takeaways:
 
-### 🎯 Essentials for Every Project
+## 🎯 Essentials for Every Project
 
 1. ✅ **Clean Architecture** with proper layering
 2. ✅ **Modern Java and Spring Boot** versions
@@ -1643,7 +1640,7 @@ This guide provides a comprehensive foundation for building production-grade Spr
 12. ✅ **CI/CD Pipeline** (GitHub Actions)
 13. ✅ **Containerization** (Docker)
 
-### 📋 Implementation Strategy
+## 📋 Implementation Strategy
 
 **Start Small:**
 1. Begin with essential architecture and validation
@@ -1665,7 +1662,7 @@ This guide provides a comprehensive foundation for building production-grade Spr
 - Review and refactor regularly
 - Share knowledge with your team
 
-### 🔗 Additional Resources
+## 🔗 Additional Resources
 
 - **Official Documentation:** [Spring Boot Documentation](https://spring.io/projects/spring-boot)
 - **Baeldung Tutorials:** [Baeldung Spring Tutorials](https://www.baeldung.com/)
@@ -1673,71 +1670,71 @@ This guide provides a comprehensive foundation for building production-grade Spr
 
 ---
 
-**Document Version:** 2.0
+**Document Version:** 2.1
 **Last Updated:** 2026-04-07
 **Maintained By:** Development Team
 
 ---
 
-## 📚 Appendix: Project Checklist
+# 📚 Appendix: Project Checklist
 
 Use this checklist when starting a new Spring Boot project or reviewing an existing one.
 
-### ✅ Architecture & Structure
+## ✅ Architecture & Structure
 - [ ] Clean three-tier architecture (Controller → Service → Repository)
 - [ ] Packages organized by concern
 - [ ] Constructor injection for dependencies
 - [ ] DTOs for API layer
 - [ ] Entities separate from DTOs
 
-### ✅ Database & Persistence
+## ✅ Database & Persistence
 - [ ] JPA entities with proper annotations
 - [ ] Repository interfaces extending JpaRepository
 - [ ] Flyway migrations for schema changes
 - [ ] Connection pooling configured (HikariCP)
 - [ ] Database indexes on frequently queried columns
 
-### ✅ Security
+## ✅ Security
 - [ ] Spring Security configured
 - [ ] JWT implementation for stateless auth
 - [ ] Password encryption with BCrypt
 - [ ] CORS configuration
 - [ ] Role-based access control
 
-### ✅ Configuration
+## ✅ Configuration
 - [ ] Environment-specific profiles (dev, test, prod)
 - [ ] Environment variables for secrets
 - [ ] Configuration properties classes
 - [ ] No hardcoded credentials in code
 
-### ✅ API Documentation
+## ✅ API Documentation
 - [ ] SpringDoc OpenAPI dependency
 - [ ] OpenAPI configuration bean
 - [ ] Controllers annotated with @Tag, @Operation
 - [ ] Swagger UI accessible
 
-### ✅ Logging & Monitoring
+## ✅ Logging & Monitoring
 - [ ] Structured logging with SLF4J
 - [ ] Logback configuration for different profiles
 - [ ] Spring Boot Actuator endpoints
 - [ ] Health check endpoint
 - [ ] Metrics endpoint
 
-### ✅ Testing
+## ✅ Testing
 - [ ] Unit tests for service layer
 - [ ] Integration tests with TestContainers
 - [ ] REST API tests with RestAssured
 - [ ] Test coverage above 80%
 - [ ] Tests run in CI/CD pipeline
 
-### ✅ Build & Deployment
+## ✅ Build & Deployment
 - [ ] Dockerfile with multi-stage build
 - [ ] Docker Compose for local development
 - [ ] CI/CD pipeline (GitHub Actions)
 - [ ] Automated testing in pipeline
 - [ ] Docker images pushed to registry
 
-### ✅ Performance
+## ✅ Performance
 - [ ] Caching configured where appropriate
 - [ ] Database queries optimized
 - [ ] Connection pooling tuned
