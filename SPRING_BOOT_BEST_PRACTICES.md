@@ -3,73 +3,73 @@
 ## 📑 Table of Contents
 
 **[Quick Navigation](#quick-navigation)**
-- [Core Architecture](#part-1-core-architecture-project-structure) | [Database Layer](#part-2-database-persistence-layer)
-- [Configuration Management](#part-3-configuration-management) | [Security](#part-4-security-authentication-authorization)
-- [API Documentation](#part-5-api-documentation) | [Logging Monitoring](#part-6-logging-monitoring)
-- [Testing Strategy](#part-7-testing-strategy) | [Build Deployment](#part-8-build-deployment-cicd)
-- [Performance Optimization](#part-9-performance-optimization) | [Common Pitfalls](#part-10-common-pitfalls-solutions)
-- [Technology Stack](#part-11-recommended-technology-stack-2026) | [Quick Reference](#part-12-quick-reference-commands)
+- [Core Architecture](#part-1) | [Database Layer](#part-2)
+- [Configuration Management](#part-3) | [Security](#part-4)
+- [API Documentation](#part-5) | [Logging & Monitoring](#part-6)
+- [Testing Strategy](#part-7) | [Build & Deployment](#part-8)
+- [Performance Optimization](#part-9) | [Common Pitfalls](#part-10)
+- [Technology Stack](#part-11) | [Quick Reference](#part-12)
 
 ---
 
-## Quick Navigation
+## Quick Navigation {#quick-navigation}
 
-### 📋 [Part 1: Core Architecture & Project Structure](#part-1-core-architecture-project-structure)
+### 📋 [Part 1: Core Architecture & Project Structure](#part-1)
 **What:** Foundational project organization and layering principles
 **Why:** Establishes maintainable, testable codebase structure
 **When:** Start of every project
 
-### 🗄️ [Part 2: Database & Persistence Layer](#part-2-database-persistence-layer)
+### 🗄️ [Part 2: Database & Persistence Layer](#part-2)
 **What:** Data storage, retrieval, and migration strategies
 **Why:** Persistent data storage with integrity and scalability
 **When:** When your application needs to save and retrieve data
 
-### ⚙️ [Part 3: Configuration Management](#part-3-configuration-management)
+### ⚙️ [Part 3: Configuration Management](#part-3)
 **What:** Multi-environment configuration and secrets management
 **Why:** Different settings for dev/test/production environments
 **When:** Every application with multiple deployment environments
 
-### 🔐 [Part 4: Security & Authentication](#part-4-security-authentication-authorization)
+### 🔐 [Part 4: Security & Authentication](#part-4)
 **What:** User authentication, authorization, and data protection
 **Why:** Protect endpoints and secure sensitive data
 **When:** When your API has protected resources or user accounts
 
-### 📚 [Part 5: API Documentation](#part-5-api-documentation)
+### 📚 [Part 5: API Documentation](#part-5)
 **What:** Interactive API documentation using OpenAPI/Swagger
 **Why:** Self-documenting API for developers and consumers
 **When:** Every REST API project
 
-### 📊 [Part 6: Logging & Monitoring](#part-6-logging-monitoring)
+### 📊 [Part 6: Logging & Monitoring](#part-6)
 **What:** Structured logging and application health monitoring
 **Why:** Debug production issues and track application behavior
 **When:** From day one - critical for production applications
 
-### 🧪 [Part 7: Testing Strategy](#part-7-testing-strategy)
+### 🧪 [Part 7: Testing Strategy](#part-7)
 **What:** Unit, integration, and end-to-end testing approaches
 **Why:** Ensure code quality and prevent regressions
 **When:** Continuously throughout development
 
-### 🚀 [Part 8: Build & Deployment (CI/CD)](#part-8-build-deployment-cicd)
+### 🚀 [Part 8: Build & Deployment (CI/CD)](#part-8)
 **What:** Containerization and automated deployment pipelines
 **Why:** Consistent deployments and automated testing
 **When:** When deploying to staging or production
 
-### ⚡ [Part 9: Performance Optimization](#part-9-performance-optimization)
+### ⚡ [Part 9: Performance Optimization](#part-9)
 **What:** Caching, query optimization, and async processing
 **Why:** Improve response times and reduce database load
 **When:** When performance becomes a concern
 
-### ❌ [Part 10: Common Pitfalls & Solutions](#part-10-common-pitfalls-solutions)
+### ❌ [Part 10: Common Pitfalls & Solutions](#part-10)
 **What:** Anti-patterns to avoid and their solutions
 **Why:** Prevent common mistakes and their consequences
 **When:** Review before making architectural decisions
 
-### 🛠️ [Part 11: Recommended Technology Stack]((#part-11-recommended-technology-stack-2026)
+### 🛠️ [Part 11: Recommended Technology Stack](#part-11)
 **What:** Curated list of recommended tools and libraries
 **Why:** Modern, maintained, and production-ready choices
 **When:** When selecting technologies for your project
 
-### 📝 [Part 12: Quick Reference Commands](#part-12-quick-reference-commands)
+### 📝 [Part 12: Quick Reference Commands](#part-12)
 **What:** Commonly used commands for development
 **Why:** Quick lookup for daily operations
 **When:** During development and deployment
@@ -90,7 +90,7 @@ This document provides a comprehensive guide to building production-grade, indus
 
 ---
 
-## Part 1: Core Architecture & Project Structure
+## Part 1: Core Architecture & Project Structure {#part-1}
 
 ### 🎯 Section Overview
 
@@ -321,7 +321,7 @@ void shouldCreateUser() {
 
 ---
 
-## Part 2: Database & Persistence Layer
+## Part 2: Database & Persistence Layer {#part-2}
 
 ### 🎯 Section Overview
 
@@ -488,7 +488,7 @@ Production: Flyway applies the same migration safely
 
 ---
 
-## Part 3: Configuration Management
+## Part 3: Configuration Management {#part-3}
 
 ### 🎯 Section Overview
 
@@ -606,7 +606,7 @@ export JWT_SECRET=production_secret_key_456!
 
 ---
 
-## Part 4: Security & Authentication
+## Part 4: Security & Authentication {#part-4}
 
 ### 🎯 Section Overview
 
@@ -737,7 +737,7 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 
 ---
 
-## Part 5: API Documentation
+## Part 5: API Documentation {#part-5}
 
 ### 🎯 Section Overview
 
@@ -810,7 +810,7 @@ Frontend Developer: "Got it! I can see it returns {id, username, email, age}"
 
 ---
 
-## Part 6: Logging & Monitoring
+## Part 6: Logging & Monitoring {#part-6}
 
 ### 🎯 Section Overview
 
@@ -919,7 +919,7 @@ Load Balancer: "Unhealthy, stop sending traffic, restart instance"
 
 ---
 
-## Part 7: Testing Strategy
+## Part 7: Testing Strategy {#part-7}
 
 ### 🎯 Section Overview
 
@@ -1069,7 +1069,7 @@ class UserApiTest {
 
 ---
 
-## Part 8: Build & Deployment (CI/CD)
+## Part 8: Build & Deployment (CI/CD) {#part-8}
 
 ### 🎯 Section Overview
 
@@ -1160,7 +1160,7 @@ Deploy to production (if tests pass)
 
 ---
 
-## Part 9: Performance Optimization
+## Part 9: Performance Optimization {#part-9}
 
 ### 🎯 Section Overview
 
@@ -1281,7 +1281,7 @@ public ResponseEntity<?> createUser(@RequestBody UserRequest request) {
 
 ---
 
-## Part 10: Common Pitfalls & Solutions
+## Part 10: Common Pitfalls & Solutions {#part-10}
 
 ### 🎯 Section Overview
 
@@ -1422,7 +1422,7 @@ try {
 
 ---
 
-## Part 11: Recommended Technology Stack (2026)
+## Part 11: Recommended Technology Stack (2026) {#part-11}
 
 ### 🎯 Section Overview
 
@@ -1493,7 +1493,7 @@ Use this as a reference when choosing technologies for your project. These recom
 
 ---
 
-## Part 12: Quick Reference Commands
+## Part 12: Quick Reference Commands {#part-12}
 
 ### 🎯 Section Overview
 
